@@ -1,4 +1,3 @@
-
 compiler: rillv1
 
 display_name: Open RTB Ads
@@ -16,5 +15,7 @@ mock_users:
 - email: test@domain.com
 
 features:
-- canvasDashboards
-- cloud_editing
+  canvasDashboards: true
+  cloud_editing: true
+  custom_components: true
+  canvas_excel_export: true

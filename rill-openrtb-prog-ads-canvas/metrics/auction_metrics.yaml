@@ -7,6 +7,8 @@ type: metrics_view
 
 timeseries: "__time"
 smallest_time_grain: "hour"
+# Data is hour-bucketed (verified via DuckDB on the source parquet), so sub-hour grains are omitted.
+time_grains: [hour, 2h, 6h, 12h, day, week]
 
 measures:
   - display_name: Requests
@@ -99,3 +101,8 @@ dimensions:
     display_name: "Device Country"
     column: "device_country"
     description: ""
+  - name: device_state_location
+    display_name: Device State Location
+    column: device_state_location
+    type: geo
+    description: "GeoJSON point for the US state centroid derived from device_state"
