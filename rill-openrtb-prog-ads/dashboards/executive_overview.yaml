@@ -24,15 +24,15 @@ rows:
                 markdown:
                   title: ""
                   description: ""
-                  content: |
+                  content: >
                     # Executive summary report
 
-                    _Note: Currency values are converted to USD using a fixed rate of **1 EUR = 1.08 USD**._
+
+                    _Note: Currency values are converted to USD using a fixed
+                    rate of **1 EUR = 1.08 USD**._
                   alignment:
                     horizontal: left
                     vertical: middle
-
-          # Keep existing KPI grids (reorganized into this first tab)
           - height: 300px
             items:
               - width: 6
@@ -61,19 +61,19 @@ rows:
                     - percent_change
                   sparkline: right
                   time_filters: grain=day
-
           - height: 50px
             items:
               - width: 12
                 markdown:
-                  content: |
+                  content: >
                     ## At-a-glance trends
 
-                    Key time-series and distribution views for the last 24 hours.
+
+                    Key time-series and distribution views for the last 24
+                    hours.
                   alignment:
                     horizontal: left
                     vertical: middle
-
           - height: 360px
             items:
               - width: 12
@@ -99,29 +99,8 @@ rows:
                     type: value
                     field: measures
                     legendOrientation: top
-
           - height: 320px
             items:
-              - width: 6
-                donut_chart:
-                  metrics_view: auction_metrics
-                  title: Requests by State
-                  description: Distribution of auction requests by device_state.
-                  innerRadius: 50
-                  show_other: true
-                  labels:
-                    show: true
-                    format: percent
-                    threshold: 5
-                  color:
-                    type: nominal
-                    field: device_state
-                    limit: 20
-                    sort: -measure
-                  measure:
-                    type: quantitative
-                    field: requests
-                    showTotal: true
               - width: 6
                 stacked_bar:
                   metrics_view: bids_metrics
@@ -155,7 +134,26 @@ rows:
                     field: overall_spend
                     type: quantitative
                     zeroBasedOrigin: true
-
+              - width: 6
+                donut_chart:
+                  metrics_view: auction_metrics
+                  title: Requests by State
+                  description: Distribution of auction requests by device_state.
+                  innerRadius: 50
+                  show_other: true
+                  labels:
+                    show: true
+                    format: percent
+                    threshold: 5
+                  color:
+                    type: nominal
+                    field: device_state
+                    limit: 20
+                    sort: -measure
+                  measure:
+                    type: quantitative
+                    field: requests
+                    showTotal: true
           - height: 320px
             items:
               - width: 6
@@ -190,15 +188,14 @@ rows:
                     field: impressions
                     type: quantitative
                     zeroBasedOrigin: true
-
           - height: 320px
             items:
               - width: 12
                 table:
                   metrics_view: bids_metrics
                   title: Per advertiser metrics (USD) – last 7 days
-                  description: "Currency columns (overall_spend, ecpm) are converted using 1 EUR =
-                    1.08 USD."
+                  description: Currency columns (overall_spend, ecpm) are converted using 1 EUR =
+                    1.08 USD.
                   time_filters: tr=P7D&compare_tr=rill-PW&grain=day
                   columns:
                     - advertiser_name
