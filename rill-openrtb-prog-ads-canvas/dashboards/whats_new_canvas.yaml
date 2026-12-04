@@ -249,26 +249,22 @@ rows:
                 width: 12
             height: 360px
 
-      - label: Reports and alerts
-        name: reports_alerts
+      - label: Reports
+        name: reports
         rows:
           - items:
               - markdown:
                   content: |
-                    ## Report and alert email attachments (v0.91)
+                    ## Report email attachments (v0.91)
 
-                    YAML samples (recipient `demo@example.com`):
+                    YAML sample (recipient `demo@example.com`):
 
                     - `reports/weekly_bids_report.yaml` with `export.attach: true`
                       and XLSX format
-                    - `alerts/low_win_rate_alert.yaml` with CSV attachment of
-                      matching rows
-                    - `alerts/resource_status_demo.yaml` using
-                      `data.resource_status.where_resource`
 
-                    These resources reconcile locally for validation. They do
+                    The report reconciles locally for validation. It does
                     **not** send email from local `rill start`. Delivery is a
-                    Rill Cloud concern. Create or edit similar schedules from
+                    Rill Cloud concern. Create or edit a similar schedule from
                     the Cloud UI to demo live delivery.
                 width: 12
             height: 280px

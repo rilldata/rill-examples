@@ -58,8 +58,7 @@ Open the canvas **What's New (v0.90 to v0.92)** (`dashboards/whats_new_canvas.ya
 | Canvas maps | v0.90 | `models/auction_data_model.sql` `device_state_location`, `metrics/auction_metrics.yaml` geo dim, canvas tab **Maps** | Pan and zoom the US state point map of auction requests | Points use state centroids. Non-US or unknown regions have no point. |
 | Fine-grained canvas security | v0.91 | canvas tab **Security**, `rill.yaml` `mock_users` | Use **View as** for admin, partners, and default users | Hiding UI is not a data ACL. Add metrics view security to restrict queries. |
 | Table click-to-filter off and column settings | v0.91 | canvas tab **Tables** | Click rows (canvas filters stay put) and note column widths and sort | `click_to_filter: false` is per widget. |
-| Report and alert attachments | v0.91 | `reports/weekly_bids_report.yaml`, `alerts/low_win_rate_alert.yaml` | Open the YAML and show `export.attach`. In Cloud, create a similar schedule | Local `rill start` does not send email. Recipient is `demo@example.com` only. |
-| Resource status `where_resource` | v0.91+ | `alerts/resource_status_demo.yaml` | Show the `data.resource_status.where_resource` filter | Demo alert only. Will not email locally. |
+| Report attachments | v0.91 | `reports/weekly_bids_report.yaml` | Open the YAML and show `export.attach`. In Cloud, create a similar schedule | Local `rill start` does not send email. Recipient is `demo@example.com` only. |
 
 ### Show in UI (default-on, no YAML needed)
 
