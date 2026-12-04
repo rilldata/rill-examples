@@ -1,0 +1,38 @@
+# Custom viz component (v0.91 beta). Docs: https://docs.rilldata.com/developers/build/dashboards/canvas-widgets/custom-viz
+type: component
+display_name: Win rate heat grid
+description: Hour of day by day of week colored by win rate on bid stream data.
+
+params:
+  - name: metrics_view
+    type: metrics_view
+    required: true
+  - name: x_axis
+    type: dimension
+    required: true
+    description: Field shown on the x channel (hour of day).
+  - name: y_axis
+    type: dimension
+    required: true
+    description: Field shown on the y channel (day of week).
+  - name: color
+    type: measure
+    required: true
+    description: Measure shown as the heat color (win rate).
+  - name: limit
+    type: number
+    default: 200
+    description: Maximum rows returned.
+
+custom_chart:
+  metrics_sql: |
+    SELECT {{ .params.x_axis }}, {{ .params.y_axis }}, {{ .params.color }}
+    FROM {{ .params.metrics_view }}
+    ORDER BY {{ .params.x_axis }}, {{ .params.y_axis }}
+    LIMIT {{ .params.limit }}
+  spec:
+    chartType: Heatmap
+    encodings:
+      x: { field: "{{ .params.x_axis }}" }
+      y: { field: "{{ .params.y_axis }}" }
+      color: { field: "{{ .params.color }}", scheme: viridis }

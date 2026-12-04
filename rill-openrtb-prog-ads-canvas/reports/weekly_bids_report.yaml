@@ -1,0 +1,27 @@
+# Sample report with email attachment (v0.91). Will not send from local `rill start`.
+type: report
+display_name: Weekly bids summary (demo)
+refresh:
+  cron: "0 9 * * 1"
+query:
+  name: MetricsViewAggregation
+  args:
+    metrics_view: bids_metrics
+    dimensions:
+      - name: advertiser_name
+    measures:
+      - name: overall_spend
+      - name: total_bids
+      - name: impressions
+      - name: win_rate
+export:
+  format: xlsx
+  attach: true
+  include_header: true
+  limit: 500
+notify:
+  email:
+    recipients:
+      - demo@example.com
+annotations:
+  web_open_mode: creator

@@ -7,6 +7,8 @@ type: metrics_view
 
 timeseries: "__time"
 smallest_time_grain: "hour"
+# Data is hour-bucketed (verified via DuckDB on the source parquet), so sub-hour grains are omitted.
+time_grains: [hour, 2h, 6h, 12h, day, week]
 
 measures:
   - display_name: Advertising Spend Overall
@@ -156,3 +158,11 @@ dimensions:
     display_name: Video Activity
     column: video_activity
     description: ""
+  - name: hour_of_day
+    display_name: Hour of Day
+    column: hour_of_day
+    description: "Hour extracted from __time (00-23)"
+  - name: day_of_week
+    display_name: Day of Week
+    column: day_of_week
+    description: "Weekday name extracted from __time"

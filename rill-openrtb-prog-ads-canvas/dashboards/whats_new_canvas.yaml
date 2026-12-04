@@ -1,0 +1,274 @@
+# Canvas showcasing features from Rill v0.90 through v0.92.
+# Reference: https://docs.rilldata.com/reference/project-files/canvas-dashboards
+type: canvas
+display_name: "What's New (v0.90 to v0.92)"
+defaults:
+  time_range: P7D
+  comparison_mode: time
+rows:
+  - items:
+      - markdown:
+          content: |
+            # What's New (v0.90 to v0.92)
+
+            Open each tab for a working example. Use **View as** (top right) to preview
+            admin vs partner vs plain mock users for the security tab.
+        width: 12
+    height: 120px
+
+  - name: feature_tabs
+    tabs:
+      - label: Custom viz
+        name: custom_viz
+        rows:
+          - items:
+              - markdown:
+                  content: |
+                    ## Custom visualizations (v0.91, beta)
+
+                    Reusable `type: component` charts under `viz/`. Enabled with
+                    `custom_components: true` in `rill.yaml`. This heat grid shows
+                    win rate by hour of day and day of week on the bids metrics view.
+                width: 12
+            height: 140px
+          - items:
+              - component: win_rate_heat_grid
+                params:
+                  metrics_view: bids_metrics
+                  x_axis: hour_of_day
+                  y_axis: day_of_week
+                  color: win_rate
+                width: 12
+            height: 420px
+
+      - label: Excel export
+        name: excel_export
+        rows:
+          - items:
+              - markdown:
+                  content: |
+                    ## Canvas Excel export (v0.92, beta)
+
+                    Enabled with `canvas_excel_export: true` under `features` in
+                    `rill.yaml`. In **Rill Cloud**, open this canvas and use the
+                    export / download control to pull the canvas as Excel.
+
+                    Local `rill start` does not offer the Cloud export path. PNG
+                    download of individual widgets (v0.91) is available from each
+                    widget menu in the UI.
+                width: 12
+            height: 220px
+          - items:
+              - kpi_grid:
+                  metrics_view: bids_metrics
+                  measures:
+                    - overall_spend
+                    - total_bids
+                    - impressions
+                    - win_rate
+                  title: Sample KPIs for export demos
+                width: 12
+            height: 280px
+
+      - label: Time grains
+        name: time_grains
+        rows:
+          - items:
+              - markdown:
+                  content: |
+                    ## Custom time grains (v0.92)
+
+                    `bids_metrics` and `auction_metrics` set
+                    `time_grains: [hour, 2h, 6h, 12h, day, week]`. Source parquet
+                    timestamps are hour-aligned, so sub-hour grains are not listed
+                    and `smallest_time_grain` stays `hour`.
+
+                    Change the grain in the filter bar and watch this chart rebucket.
+                width: 12
+            height: 180px
+          - items:
+              - line_chart:
+                  metrics_view: bids_metrics
+                  title: Spend over time (try 2h / 6h / 12h)
+                  x:
+                    field: __time
+                    type: temporal
+                  y:
+                    field: overall_spend
+                    type: quantitative
+                    zeroBasedOrigin: true
+                  color:
+                    field: device_type
+                    type: nominal
+                width: 12
+            height: 360px
+
+      - label: Maps
+        name: maps
+        rows:
+          - items:
+              - markdown:
+                  content: |
+                    ## Canvas maps (v0.90)
+
+                    Auction model derives US state codes from `device_region` and
+                    adds `device_state_location` as a GeoJSON point at each state
+                    centroid. The metrics view marks that dimension with `type: geo`.
+                width: 12
+            height: 140px
+          - items:
+              - map:
+                  metrics_view: auction_metrics
+                  title: Auction requests by US state
+                  geo_dimension:
+                    field: device_state_location
+                    type: nominal
+                  color:
+                    measure: requests
+                    colorRange:
+                      mode: scheme
+                      scheme: tealblues
+                  tooltip_dimension:
+                    field: device_state
+                    type: nominal
+                  initial_view:
+                    longitude: -98.5
+                    latitude: 39.5
+                    zoom: 3
+                width: 12
+            height: 480px
+
+      - label: Security
+        name: security
+        rows:
+          - items:
+              - markdown:
+                  content: |
+                    ## Fine-grained canvas security (v0.91)
+
+                    Rows and components use `if` conditions over `.user.admin` and
+                    `.user.groups`. Open **View as** and switch between
+                    `someone@rilldata.com` (admin), `jane@partnercompany.com`
+                    (partners group), and `test@domain.com`.
+                width: 12
+            height: 160px
+          - if: '{{ .user.admin }}'
+            items:
+              - markdown:
+                  content: |
+                    ### Internal only
+
+                    Visible when `{{ .user.admin }}` is true. Spend and margin style
+                    KPIs for internal operators.
+                width: 12
+            height: 100px
+          - if: '{{ .user.admin }}'
+            items:
+              - kpi_grid:
+                  metrics_view: bids_metrics
+                  measures:
+                    - overall_spend
+                    - ecpm
+                    - avg_bid_price
+                    - win_rate
+                  title: Internal spend and pricing
+                width: 12
+            height: 280px
+          - if: '{{ has "partners" .user.groups }}'
+            items:
+              - markdown:
+                  content: |
+                    ### Partners view
+
+                    Visible when the user is in the `partners` group. Inventory and
+                    volume metrics without internal spend detail.
+                width: 12
+            height: 100px
+          - if: '{{ has "partners" .user.groups }}'
+            items:
+              - kpi_grid:
+                  metrics_view: auction_metrics
+                  measures:
+                    - requests
+                    - avg_bid_floor
+                    - 1d_qps
+                  title: Partner inventory snapshot
+                width: 12
+            height: 280px
+          - if: '{{ not .user.admin }} AND {{ not (has "partners" .user.groups) }}'
+            items:
+              - markdown:
+                  content: |
+                    ### Default viewer
+
+                    You are viewing as a user who is neither admin nor in
+                    `partners`. Switch **View as** to see the gated rows.
+                width: 12
+            height: 120px
+
+      - label: Tables
+        name: tables
+        rows:
+          - items:
+              - markdown:
+                  content: |
+                    ## Table polish (v0.91)
+
+                    This table sets `click_to_filter: false` so row clicks do not
+                    filter the canvas, plus column widths, wrapping, and initial
+                    sort (`fit_to_width`, `wrap_headers`, `sort_by`).
+                width: 12
+            height: 140px
+          - items:
+              - table:
+                  metrics_view: bids_metrics
+                  title: Advertiser table (click to filter off)
+                  click_to_filter: false
+                  fit_to_width: true
+                  wrap_headers: true
+                  sort_by: overall_spend
+                  sort_dir: desc
+                  columns:
+                    - name: advertiser_name
+                      width: 220
+                      wrap: true
+                      label: Advertiser
+                    - name: overall_spend
+                      width: 120
+                      format_preset: currency_usd
+                    - name: total_bids
+                      width: 100
+                    - name: impressions
+                      width: 100
+                    - name: win_rate
+                      width: 100
+                      format_preset: percentage
+                    - name: ecpm
+                      width: 100
+                      format_preset: currency_usd
+                width: 12
+            height: 360px
+
+      - label: Reports and alerts
+        name: reports_alerts
+        rows:
+          - items:
+              - markdown:
+                  content: |
+                    ## Report and alert email attachments (v0.91)
+
+                    YAML samples (recipient `demo@example.com`):
+
+                    - `reports/weekly_bids_report.yaml` with `export.attach: true`
+                      and XLSX format
+                    - `alerts/low_win_rate_alert.yaml` with CSV attachment of
+                      matching rows
+                    - `alerts/resource_status_demo.yaml` using
+                      `data.resource_status.where_resource`
+
+                    These resources reconcile locally for validation. They do
+                    **not** send email from local `rill start`. Delivery is a
+                    Rill Cloud concern. Create or edit similar schedules from
+                    the Cloud UI to demo live delivery.
+                width: 12
+            height: 280px
