@@ -67,6 +67,7 @@ features:
   custom_components: '{{ if hasKey .user "feature_custom_components" }}{{ eq (toString .user.feature_custom_components) "true" }}{{ else }}false{{ end }}'
   personal_canvases: '{{ if hasKey .user "feature_personal_canvases" }}{{ eq (toString .user.feature_personal_canvases) "true" }}{{ else }}true{{ end }}'
   ai: '{{ if hasKey .user "feature_ai" }}{{ eq (toString .user.feature_ai) "true" }}{{ else }}true{{ end }}'
+  canvas_excel_export: true
 
 ai_instructions: |
   You are a data analyst, responding to questions from business users with precision, clarity, and concision.
