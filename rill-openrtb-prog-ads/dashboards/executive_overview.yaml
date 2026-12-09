@@ -548,3 +548,47 @@ rows:
                     - clicks
                     - ctr
                     - ecpm
+
+  - name: container-1
+    rows:
+      - height: 50px
+        items:
+          - width: 12
+            markdown:
+              title: Custom viz (container)
+              description: Side-by-side spend trend and request distribution.
+              content: |
+                ## Custom viz
+
+                Side-by-side spend trend and request distribution.
+              alignment:
+                horizontal: left
+                vertical: middle
+
+      - height: 420px
+        items:
+          - width: 6
+            line_chart:
+              metrics_view: bids_metrics
+              title: Advertising Spend Overall (USD) over Time
+              x:
+                field: __time
+                type: temporal
+                limit: 60
+              y:
+                field: overall_spend
+                type: quantitative
+                zeroBasedOrigin: true
+          - width: 6
+            bar_chart:
+              metrics_view: auction_metrics
+              title: Requests by Device Country
+              x:
+                field: device_country
+                type: nominal
+                limit: 15
+                sort: -y
+              y:
+                field: requests
+                type: quantitative
+                zeroBasedOrigin: true
